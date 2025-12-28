@@ -9,13 +9,9 @@ except ImportError:
 
 
 def main():
-    if len(sys.argv) > 1 and sys.argv[1] == "--test":
-        from test import run_tests
-        run_tests()
-    else:
-        from app import StegoApp
-        app = StegoApp()
-        app.mainloop()
+    from app import StegoApp
+    app = StegoApp()
+    app.mainloop()
 
 
 if __name__ == "__main__":

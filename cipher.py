@@ -34,7 +34,6 @@ class LightweightCipher:
         m = 0x100000000  # 2^32
 
         new_state = (a * state + c) % m
-        # Возвращаем младший байт как псевдослучайное число
         random_byte = new_state & 0xFF
         return random_byte, new_state
 

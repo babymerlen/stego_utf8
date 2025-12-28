@@ -6,8 +6,6 @@ from lsb import LSBSteganography
 
 
 class StegoApp(tk.Tk):
-    """GUI приложение для стеганографии"""
-
     def __init__(self):
         super().__init__()
 
@@ -25,7 +23,6 @@ class StegoApp(tk.Tk):
         self._build_ui()
 
     def _build_ui(self):
-        """Построение интерфейса"""
         mode_frame = ttk.LabelFrame(self, text="Режим работы", padding=10)
         mode_frame.pack(fill='x', padx=10, pady=5)
 
@@ -88,7 +85,6 @@ class StegoApp(tk.Tk):
         self._update_mode()
 
     def _update_mode(self):
-        """Обновление видимости элементов"""
         mode = self.mode.get()
 
         if mode == "encode":
@@ -258,7 +254,7 @@ class StegoApp(tk.Tk):
             raise ValueError("Заполните все поля")
 
         self._log("[DECODE] Начало извлечения...")
-        self._log(f"  Стего PNG: {stego}")
+        self._log(f"  Стего PNG/BMP: {stego}")
         self._log(f"  Пароль: {'задан' if password else 'не задан'}")
 
         cipher = LightweightCipher(password) if password else None
@@ -275,7 +271,7 @@ class StegoApp(tk.Tk):
         self._log(f"  Извлечено: {len(decrypted_data)} байт")
         self._log(f"  Выход: {output}")
         self._log("[DECODE] Успешно завершено!")
-        self._log("")  # Пустая строка для разделения
+        self._log("")
 
         messagebox.showinfo(
             "Извлечение завершено",
